@@ -1,0 +1,66 @@
+---
+description: React Query patterns for data fetching
+globs: "src/services/queries/**/*.ts"
+alwaysApply: false
+---
+
+# React Query Patterns
+
+## Query Key Factory
+
+```typescript
+// ✅ Define key factory for each entity
+export const pgKeys = {
+  all: ['pgs'] as const,
+  lists: () => [...pgKeys.all, 'list'] as const,
+  detail: (id: string) => [...pgKeys.all, 'detail', id] as const,
+};
+```
+
+## Query Hook
+
+```typescript
+export function usePGs() {
+  return useQuery({
+    queryKey: pgKeys.lists(),
+    queryFn: pgApi.getPGs,
+  });
+}
+
+export function usePG(id: string) {
+  return useQuery({
+    queryKey: pgKeys.detail(id),
+    queryFn: () => pgApi.getPG(id),
+    enabled: !!id, // Don't fetch without ID
+  });
+}
+```
+
+## Mutation Hook
+
+```typescript
+// ✅ Always invalidate cache on success
+export function useCreatePG() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: pgApi.createPG,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: pgKeys.lists() });
+    },
+  });
+}
+```
+
+## Avoid
+
+```typescript
+// ❌ Hardcoded query keys
+useQuery({ queryKey: ['pgs'], ... });
+
+// ❌ Missing cache invalidation
+useMutation({
+  mutationFn: createItem,
+  // No onSuccess - stale data!
+});
+```

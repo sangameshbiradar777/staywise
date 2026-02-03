@@ -1,0 +1,54 @@
+---
+description: NativeWind styling conventions
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# NativeWind Styling
+
+Use Tailwind classes via NativeWind. No inline styles or StyleSheet.
+
+## Color Palette
+
+| Color | Usage |
+|-------|-------|
+| `primary-*` | Actions, links, active states |
+| `secondary-*` | Text, backgrounds, borders |
+| `success-*` | Success states |
+| `warning-*` | Warnings, pending |
+| `danger-*` | Errors, destructive actions |
+
+## Common Patterns
+
+```tsx
+// Cards
+<View className="bg-white rounded-xl p-4 shadow-sm">
+
+// Primary button
+<Pressable className="bg-primary-600 py-3 px-6 rounded-lg">
+  <Text className="text-white font-semibold text-center">Submit</Text>
+</Pressable>
+
+// Text hierarchy
+<Text className="text-xl font-semibold text-secondary-900">Title</Text>
+<Text className="text-sm text-secondary-500">Subtitle</Text>
+
+// Input field
+<TextInput className="border border-secondary-300 rounded-lg px-4 py-3" />
+```
+
+## Avoid
+
+```tsx
+// ❌ Inline styles
+<View style={{ padding: 16, backgroundColor: 'white' }}>
+
+// ❌ StyleSheet.create
+const styles = StyleSheet.create({
+  container: { padding: 16 }
+});
+
+// ❌ Hardcoded colors
+<Text className="text-blue-500">  // Use primary-500
+<View className="bg-gray-100">    // Use secondary-100
+```

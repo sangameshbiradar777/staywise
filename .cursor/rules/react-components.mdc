@@ -1,0 +1,62 @@
+---
+description: React Native component patterns for StayWise
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# React Component Patterns
+
+## Component Structure
+
+```typescript
+// ✅ Named export with props interface
+interface CardProps {
+  title: string;
+  children: ReactNode;
+  onPress?: () => void;
+}
+
+export function Card({ title, children, onPress }: CardProps) {
+  return (
+    <Pressable className="bg-white rounded-xl p-4 shadow-sm" onPress={onPress}>
+      <Text className="text-lg font-semibold text-secondary-900">{title}</Text>
+      {children}
+    </Pressable>
+  );
+}
+```
+
+## Rules
+
+- Use named exports (not default)
+- Define props interface above component
+- Use NativeWind classes for styling
+- Handle loading/error states in data components
+
+## Data Components
+
+```typescript
+// ✅ Always handle loading and error
+function ItemList() {
+  const { data, isLoading, error } = useItems();
+
+  if (isLoading) return <LoadingSpinner />;
+  if (error) return <ErrorMessage message={error.message} />;
+
+  return <FlatList data={data} renderItem={...} />;
+}
+```
+
+## Avoid
+
+```typescript
+// ❌ Default exports
+export default function Card() {}
+
+// ❌ Inline styles
+<View style={{ padding: 16 }}>
+
+// ❌ Missing loading state
+const { data } = useItems();
+return <List data={data} />; // crashes if data undefined
+```
